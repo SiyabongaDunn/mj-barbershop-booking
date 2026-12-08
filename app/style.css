@@ -1,16 +1,34 @@
-.haircut-card {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 8px;
-  text-align: left;
-  border: 1px solid #ccc;
-  background: white;
-  cursor: pointer;
+/* This is the whole page */
+body {
+  font-family: Arial, sans-serif; /* Make text clean, not Times New Roman */
+  max-width: 600px; /* Don't let it stretch across the whole screen */
+  margin: 40px auto; /* 40px top/bottom, auto left/right = center it */
+  padding: 0 16px; /* Small space on the sides for phones */
+  background: #f4f4f4; /* Light grey page background, so white cards pop */
 }
 
+/* This is every haircut button */
+.haircut-card {
+  display: block; /* Take full width, one per line */
+  width: 100%; /* Fill the 600px */
+  text-align: left; /* Text to the left, not centered */
+  padding: 16px; /* Space inside the box */
+  margin: 10px 0; /* Space between boxes */
+  background: #ffffff; /* White card */
+  border: 2px solid #ddd; /* Light grey border */
+  border-radius: 12px; /* Rounded corners - this is what you're missing visually */
+  cursor: pointer; /* Hand cursor when you hover */
+  font-size: 16px; /* Bigger text */
+}
+
+/* When you hover with mouse */
+.haircut-card:hover {
+  border-color: #999; /* Border gets darker */
+}
+
+/* When you CLICK it - the selected one */
 .haircut-card.selected {
-  border: 2px solid #0F2A4D;
-  background: #EEF2F7;
-  font-weight: bold;
+  border-color: #0F2A4D; /* Dark navy border */
+  background: #EEF2F7; /* Light blue background */
+  font-weight: bold; /* Bold text */
 }

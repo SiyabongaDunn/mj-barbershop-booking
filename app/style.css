@@ -1,0 +1,16 @@
+.haircut-card {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 8px;
+  text-align: left;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+.haircut-card.selected {
+  border: 2px solid #0F2A4D;
+  background: #EEF2F7;
+  font-weight: bold;
+}

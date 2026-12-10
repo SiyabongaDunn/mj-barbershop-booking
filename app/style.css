@@ -6,8 +6,10 @@ body {
 
 /* Container for the cards */
 #haircut-list {
-  /* TODO 1: Make the cards sit next to each other, not in one long list */
-  /* Hint: display: flex; + gap + flex-wrap */
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  
 }
 
 /* One card */
@@ -16,18 +18,22 @@ body {
   padding: 15px;
   width: 200px;
   cursor: pointer;
-  /* TODO 2: Make the corners a bit round */
-  /* Hint: border-radius */
+  border-radius: 8px;
 }
+
+
 
 /* Card title */
 .haircut-card h3 {
   margin: 0 0 10px 0;
 }
-
-/* TODO 3: Selected card - when user clicks a card, it should look different */
-/* Hint: .haircut-card.selected { background: ...; border-color: ...; } */
-/* Leave this empty for now - your JS will add the "selected" class, CSS just has to style it */
-
-/* TODO 4: Hover - when mouse is over a card, show it's clickable */
-/* Hint: .haircut-card:hover { ... } */
+.haircut-card.selected {
+  background: #848080;
+  border-color: #0d0d0e;
+}
+/*when hovering over card shows it is clickable*/
+.haricut-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}

@@ -10,17 +10,39 @@ const haircuts = [
 
 let selectedHaircut = null;
 
-// TODO 1: Loop through haircuts and create a card for each one
-// Hint: create a div, put name + minutes + price inside it, add it to #haircut-list
-// function renderHaircuts() {
-//   ...
-// }
+const haircutList = document.getElementById("haircut-list");
 
-// TODO 2: When a card is clicked, save it to selectedHaircut
-// Hint: addEventListener('click') on the card
-// And add a class like "selected" so the user can see which one they picked
+haircuts.forEach(cut => { 
+    const card = document.createElement('div');
+    card.className = 'haircut-card';
+    card.innerHTML = `
+        <h3>${cut.name}</h3>
+        <p>Duration: ${cut.minutes} minutes</p>
+        <p>Price: R${cut.price}</p>
+    `;
+    haircutList.appendChild(card);
 
-// TODO 3: Call renderHaircuts() when the page loads
+    card.addEventListener('click', () => {
+          //save the clicked haircut
+          //remove "selected" from all cards
+          //add "selected" to THIS card only
+        selectedHaircut=cut;
+        document.querySelectorAll('.haircut-card').forEach(c=> c.classList.remove('selected'));
+        card.classList.add('selected')
 
-// TODO 4: Next button - if selectedHaircut is still null, show an alert "Please choose a haircut"
-// If it is chosen, go to Step 2 (for now, just console.log(selectedHaircut))
+
+});
+});
+//functionality for the next button
+const nextButton = document.getElementById('next-btn');
+nextButton.addEventListener('click', () => {
+    if (selectedHaircut === null) {
+        alert("Please choose a haircut");
+    } else {
+
+        document.getElementById('step-1').style.display = 'none';
+        document.getElementById('step-2').style.display = 'block';
+        console.log(selectedHaircut);
+    }
+});
+

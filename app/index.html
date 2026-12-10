@@ -1,7 +1,17 @@
 <h1>MJ's Barbershop</h1>
-<h2>Step 1: Choose Haircut</h2>
+<div id="step-1">
+  <h2>Step 1: Choose Haircut</h2>
+  <div id="haircut-list"></div>
+  <button id="next-btn">Next</button>
+</div>
 
-<!-- Cards will go here - do NOT type them one by one -->
-<div id="haircut-list"></div>
 
-<button id="next-btn">Next</button>
+<div id="step-2" style="display: none;">
+  <h2>Step 2: Choose Date & Time</h2>
+  <label for="date">Date:</label>
+  <input type="date" id="date-input">
+</div>
+
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</body>

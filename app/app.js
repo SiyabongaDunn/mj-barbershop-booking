@@ -1,29 +1,26 @@
-// One haircut = name, duration in minutes, price in Rand
+// Data - this part is complete
 const haircuts = [
-  { name: "Brush fade / Taper fade", duration: 40, price: 70 },
-    { name: "Skin fade", duration: 40, price: 80 },
-    { name: "Undercut", duration: 30, price: 60 },
-    { name: "Bald fade", duration: 35, price: 70 },
-    { name: "Line up", duration: 20, price: 40 },
-    { name: "Beard trim", duration: 15, price: 30 }
+  { name: "Brush Fade / Taper Fade", minutes: 40, price: 70 },
+  { name: "Skin Fade", minutes: 40, price: 80 },
+  { name: "Undercut", minutes: 30, price: 60 },
+  { name: "Bald Fade", minutes: 35, price: 70 },
+  { name: "Line Up", minutes: 20, price: 40 },
+  { name: "Beard Trim", minutes: 15, price: 30 },
 ];
 
-const listEl = document.getElementById("haircut-list");
-//looks for a div with the id of haircut-list in the html file and stores it in a variable called listEl
+let selectedHaircut = null;
 
-haircuts.forEach((cut) => {
-  const card = document.createElement("button");
-  card.className = "haircut-card";
-  card.textContent = `${cut.name} — ${cut.duration} min — R${cut.price}`;
+// TODO 1: Loop through haircuts and create a card for each one
+// Hint: create a div, put name + minutes + price inside it, add it to #haircut-list
+// function renderHaircuts() {
+//   ...
+// }
 
-  card.addEventListener("click", () => {
-    // Remove highlight from all cards, add it to this one
-    document.querySelectorAll(".haircut-card").forEach(c => c.classList.remove("selected"));
-    card.classList.add("selected");
+// TODO 2: When a card is clicked, save it to selectedHaircut
+// Hint: addEventListener('click') on the card
+// And add a class like "selected" so the user can see which one they picked
 
-    // Remember which one was picked
-    console.log("Picked:", cut.name, cut.duration, cut.price);
-  });
+// TODO 3: Call renderHaircuts() when the page loads
 
-  listEl.appendChild(card);
-});
+// TODO 4: Next button - if selectedHaircut is still null, show an alert "Please choose a haircut"
+// If it is chosen, go to Step 2 (for now, just console.log(selectedHaircut))

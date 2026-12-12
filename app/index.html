@@ -1,17 +1,107 @@
-<h1>MJ's Barbershop</h1>
-<div id="step-1">
-  <h2>Step 1: Choose Haircut</h2>
-  <div id="haircut-list"></div>
-  <button id="next-btn">Next</button>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MJ's Barbershop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <div class="eyebrow">MJ'S BARBERSHOP</div>
+      <h1>Book your cut</h1>
+      <p>Scottsville, Pietermaritzburg • 1 barber — Mjeay</p>
+    </div>
+    <div class="pill">Mon–Fri 10–5 • Sat 9–5</div>
+  </div>
+  <div class="toggle">
+    <button class="active">Customer view</button>
+    <button>Barber view</button>
+  </div>
+</header>
+
+<div id="layout">
+  <div id="steps">
+
+    <div class="prog">
+      <span class="dot active" id="d1">1</span><span class="line"></span>
+      <span class="dot" id="d2">2</span><span class="line"></span>
+      <span class="dot" id="d3">3</span><span class="line"></span>
+      <span class="dot" id="d4">4</span>
+      <span id="step-label">Step 1 of 4</span>
+    </div>
+
+    <div id="step-1">
+      <h2>Choose your haircut</h2>
+      <p class="sub">Tap a card. Prices are fixed — no surprises at the chair.</p>
+      <div class="grid" id="haircut-list"></div>
+      <button class="btn" id="next-btn">Continue to date →</button>
+    </div>
+
+    <div id="step-2" style="display: none;">
+      <h2>Choose a date</h2>
+      <p class="sub">Next 7 days. Sundays are closed.</p>
+      <div class="grid" id="date-list"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="back-btn">← Back</button>
+        <button class="btn" id="next-btn-2">Continue to time →</button>
+      </div>
+    </div>
+
+    <div id="step-3" style="display: none;">
+      <h2 id="time-title">Choose a time</h2>
+      <p class="sub" id="time-sub"></p>
+      <div class="time-grid" id="time-list"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="back-btn-2">← Back</button>
+        <button class="btn" id="next-btn-3">Continue to details →</button>
+      </div>
+    </div>
+
+    <div id="step-4" style="display: none;">
+      <h2>Your details</h2>
+      <p class="sub">No payments. No passwords / accounts. No download.</p>
+      <label>Your name</label>
+      <input id="name-input" placeholder="e.g. Thabo">
+      <label>Phone / 【entity-WhatsApp¦canonical_name=WhatsApp】</label>
+      <input id="phone-input" placeholder="e.g. 073 123 4567">
+      <div class="navrow">
+        <button class="btn ghost" id="back-btn-3">← Back</button>
+        <button class="btn" id="confirm-btn">Confirm booking</button>
+      </div>
+      <p class="sub" id="confirm-msg"></p>
+    </div>
+
+  </div>
+
+  <aside>
+    <div class="summary">
+      <h3>✂ Your booking</h3>
+      <div class="sum-row"><span>Haircut</span><b id="summary-haircut">—</b></div>
+      <div class="sum-row"><span>Date</span><b id="summary-date">—</b></div>
+      <div class="sum-row"><span>Time</span><b id="summary-time">—</b></div>
+      <div class="sum-row"><span>Total</span><b id="summary-price">R0</b></div>
+      <p class="sub" id="summary-hours"></p>
+    </div>
+
+    <div class="why">
+      <h3>Why this works</h3>
+      <ul>
+        <li>No payments</li>
+        <li>No passwords / accounts</li>
+        <li>No download</li>
+        <li>1 barber only — from Phase 0</li>
+      </ul>
+      <p class="sub">Prototype: reminders simulated via 【entity-WhatsApp¦canonical_name=WhatsApp】 template, no paid SMS.</p>
+    </div>
+
+    <button class="reset" id="reset-btn">↺ Reset demo data</button>
+  </aside>
 </div>
 
-
-<div id="step-2" style="display: none;">
-  <h2>Step 2: Choose Date & Time</h2>
-  <label for="date">Date:</label>
-  <input type="date" id="date-input">
-</div>
-
-<link rel="stylesheet" href="style.css">
 <script src="app.js"></script>
 </body>
+</html>

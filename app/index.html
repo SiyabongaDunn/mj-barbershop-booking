@@ -8,34 +8,38 @@
 </head>
 <body>
 
+<!-- ================= 1. TOP BAR ================= -->
 <div class="topbar">
   <div class="logo">MJ'S BARBERSHOP</div>
   <span>Scottsville, Pietermaritzburg • 1 barber — Mjeay</span>
 </div>
 
+<!-- ================= 2. HEADER + STEPPER (only stepper in the app) ================= -->
 <header>
   <h1>Book your cut</h1>
-  <p>Mon–Fri 10–5 • Sat 9–5</p>
+  <p>Mon–Fri 10–5 • Sat 9–5 • Sundays closed</p>
 
   <div class="view-switch">
-    <button class="active">Customer view</button>
-    <button>Barber view</button>
+    <button class="active" id="customer-view-btn">Customer view</button>
+    <button id="barber-view-btn">Barber view</button>
   </div>
 
-  <div class="stepper">
-    <div class="step active"><span class="dot">1</span> Haircut</div>
+  <div class="stepper" id="main-stepper">
+    <div class="step active" data-step="1"><span class="dot">1</span> Haircut</div>
     <div class="step-line"></div>
-    <div class="step"><span class="dot">2</span> Date</div>
+    <div class="step" data-step="2"><span class="dot">2</span> Date</div>
     <div class="step-line"></div>
-    <div class="step"><span class="dot">3</span> Time</div>
+    <div class="step" data-step="3"><span class="dot">3</span> Time</div>
     <div class="step-line"></div>
-    <div class="step"><span class="dot">4</span> Details</div>
+    <div class="step" data-step="4"><span class="dot">4</span> Details</div>
   </div>
 </header>
 
+<!-- ================= 3. LAYOUT: steps left, summary right ================= -->
 <div id="layout">
   <div id="steps">
 
+    <!-- Step 1: Haircuts (cards + pictures injected by app.js) -->
     <div id="step-1">
       <h2>Choose your haircut</h2>
       <p class="sub">Tap a card. Prices are fixed — no surprises at the chair.</p>
@@ -43,6 +47,7 @@
       <button class="primary" id="next-btn">Continue to date →</button>
     </div>
 
+    <!-- Step 2: Dates (Sundays rendered disabled by app.js) -->
     <div id="step-2" style="display: none;">
       <h2>Choose a date</h2>
       <p class="sub">Next 7 days. Sundays are closed.</p>
@@ -53,6 +58,7 @@
       </div>
     </div>
 
+    <!-- Step 3: Times (generated + blocked by duration in app.js) -->
     <div id="step-3" style="display: none;">
       <h2 id="time-title">Choose a time</h2>
       <p class="sub" id="time-sub"></p>
@@ -63,13 +69,21 @@
       </div>
     </div>
 
+    <!-- Step 4: Details + reminder choice -->
     <div id="step-4" style="display: none;">
       <h2>Your details</h2>
       <p class="sub">No payments. No passwords / accounts. No download.</p>
       <label>Your name</label>
       <input id="name-input" placeholder="e.g. Thabo">
-      <label>Phone / WhatsApp</label>
+      <label>Phone / 【entity-WhatsApp¦canonical_name=WhatsApp】</label>
       <input id="phone-input" placeholder="e.g. 073 123 4567">
+      <label>Remind me before my turn</label>
+      <select id="reminder-input">
+        <option value="10">10 min before</option>
+        <option value="15" selected>15 min before</option>
+        <option value="20">20 min before</option>
+        <option value="30">30 min before</option>
+      </select>
       <div class="navrow">
         <button id="back-btn-3">← Back</button>
         <button class="primary" id="confirm-btn">Confirm booking</button>
@@ -77,13 +91,24 @@
       <p class="sub" id="confirm-msg"></p>
     </div>
 
+    <!-- Barber view: today's queue (injected by app.js) -->
+    <div id="barber-view" style="display: none;">
+      <h2>Today's queue</h2>
+      <p class="sub" id="barber-date-label"></p>
+      <div id="queue-list"></div>
+      <p class="sub" id="barber-msg"></p>
+      <button id="back-to-customer-btn">← Back to customer view</button>
+    </div>
+
   </div>
 
+  <!-- ================= 4. SUMMARY - sticky on right ================= -->
   <aside id="booking-summary">
     <h3>✂️ Your booking</h3>
     <div class="summary-row"><span>Haircut</span><span id="sum-haircut">—</span></div>
     <div class="summary-row"><span>Date</span><span id="sum-date">—</span></div>
     <div class="summary-row"><span>Time</span><span id="sum-time">—</span></div>
+    <div class="summary-row"><span>Reminder</span><span id="sum-reminder">—</span></div>
     <div class="summary-row total"><span>Total</span><span id="sum-total">R0</span></div>
 
     <h3 style="margin-top:24px;">Why this works</h3>
@@ -93,9 +118,24 @@
       <li>No download</li>
       <li>1 barber only — from Phase 0</li>
     </ul>
-    <p class="sub">Prototype: reminders simulated via WhatsApp template, no paid SMS.</p>
-    <button>↺ Reset demo data</button>
+    <p class="sub">Prototype: reminders simulated via 【entity-WhatsApp¦canonical_name=WhatsApp】 template, no paid SMS.</p>
+    <button id="reset-btn">↺ Reset demo data</button>
   </aside>
+</div>
+
+<!-- ================= 5. BARBER MODAL - Start Haircut → late? → send reminder ================= -->
+<div id="barber-modal" class="modal" style="display:none;">
+  <div class="modal-card">
+    <h3 id="modal-title">Start haircut</h3>
+    <p id="modal-text"></p>
+    <label>Barber running late by (minutes) — enter 0 if on time</label>
+    <input id="delay-input" type="number" min="0" value="0">
+    <div class="navrow">
+      <button id="modal-cancel">Cancel</button>
+      <button class="primary" id="modal-confirm">Send &amp; Start</button>
+    </div>
+    <p class="sub" id="modal-preview"></p>
+  </div>
 </div>
 
 <script src="app.js"></script>

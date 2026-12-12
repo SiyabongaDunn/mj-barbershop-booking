@@ -1,12 +1,31 @@
 // Data - this part is complete
 const haircuts = [
-  { name: "Brush Fade / Taper Fade", minutes: 40, price: 70 },
-  { name: "Scissor Cut / All-over Clipper", minutes: 25, price: 40 },
-  { name: "Kids Cut (under 12)", minutes: 25, price: 50 },
-  { name: "Line-up / Shape-up Only", minutes: 15, price: 30 },
-  { name: "Haircut + Beard Trim", minutes: 50, price: 100 },
-  { name: "Beard Trim Only", minutes: 15, price: 30 },
+  { id: "brush-fade", name: "Brush Fade / Taper Fade", minutes: 40, price: 70, image: "images/brush-fade.jpg" },
+  { id: "scissor-cut", name: "Scissor Cut / All-over Clipper", minutes: 25, price: 40, image: "images/scissor-cut.jpg" },
+  { id: "kids-cut", name: "Kids Cut (under 12)", minutes: 25, price: 50, image: "images/kids-cut.jpg" },
+  { id: "line-up", name: "Line-up / Shape-up Only", minutes: 15, price: 30, image: "images/line-up.jpg" },
+  { id: "haircut-beard", name: "Haircut + Beard Trim", minutes: 50, price: 100, image: "images/haircut-beard.jpg" },
+  { id: "beard-only", name: "Beard Trim Only", minutes: 15, price: 30, image: "images/beard-only.jpg" },
 ];
+
+function getDuration(haircutId) {
+  return haircuts.find(h => h.id === haircutId).minutes;
+}
+
+let bookings = JSON.parse(localStorage.getItem("mj_bookings") || "[]");
+
+function isSlotBlocked(date, slotTime, selectedHaircutId) {
+  const slotStart = toMinutes(slotTime);
+  const slotEnd = slotStart + getDuration(selectedHaircutId);
+
+  return bookings
+    .filter(b => b.date === date && b.status !== "done")
+    .some(b => {
+      const bStart = toMinutes(b.start);
+      const bEnd = bStart + getDuration(b.haircutId);
+      return slotStart < bEnd && slotEnd > bStart;
+    });
+}
 
 const times = [
   "10:00",

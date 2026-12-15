@@ -1,388 +1,86 @@
 /* ================= 1. BASE ================= */
 * { box-sizing: border-box; }
-
-body {
-  font-family: Inter, Arial, Helvetica, sans-serif;
-  background: #0a0a0a;
-  color: #fff;
-  margin: 0;
-  padding: 0;
-}
-
+body { font-family: Inter, Arial, Helvetica, sans-serif; background: #0a0a0a; color: #fff; margin: 0; padding: 0; }
 /* ================= 2. TOP BAR ================= */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 32px;
-  background: #000;
-  border-bottom: 1px solid #222;
-}
-
-.logo {
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: 14px;
-  text-transform: uppercase;
-  color: #fff;
-}
-
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; background: #000; border-bottom: 1px solid #222; }
+.logo { font-weight: 900; letter-spacing: 2px; font-size: 14px; text-transform: uppercase; color: #fff; }
 .topbar span { font-size: 13px; color: #aaa; }
-
 /* ================= 3. HEADER ================= */
-header {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 36px 32px 8px;
-}
-
-header h1 {
-  font-size: 48px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  margin: 8px 0;
-  color: #fff;
-}
-
-header p {
-  color: #aaa;
-  font-size: 15px;
-  margin: 4px 0;
-}
-
-/* Customer / Barber pills */
-.view-switch {
-  display: flex;
-  gap: 8px;
-  margin: 20px 0;
-}
-
-.view-switch button {
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid #333;
-  background: #161616;
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.view-switch button.active {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-/* ================= 4. STEPPER - in header only, not in #steps ================= */
-.stepper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 24px 0 8px;
-}
-
-.step {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #666;
-}
-
-.step .dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #222;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-}
-
+header { max-width: 1200px; margin: 0 auto; padding: 36px 32px 8px; }
+header h1 { font-size: 48px; font-weight: 900; letter-spacing: -1px; margin: 8px 0; color: #fff; }
+header p { color: #aaa; font-size: 15px; margin: 4px 0; }
+.view-switch { display: flex; gap: 8px; margin: 20px 0; }
+.view-switch button { padding: 10px 18px; border-radius: 999px; border: 1px solid #333; background: #161616; color: #fff; font-weight: 700; cursor: pointer; }
+.view-switch button.active { background: #fff; color: #000; border-color: #fff; }
+.stepper { display: flex; align-items: center; gap: 10px; margin: 24px 0 8px; }
+.step { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #666; }
+.step .dot { width: 28px; height: 28px; border-radius: 50%; background: #222; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; }
 .step.active { color: #fff; }
-.step.active .dot {
-  background: #fff;
-  color: #000;
-}
-
-.step-line {
-  flex: 1;
-  height: 1px;
-  background: #222;
-}
-
-/* ================= 5. LAYOUT - steps left, summary right ================= */
-#layout {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px 32px 60px;
-  display: flex;
-  gap: 28px;
-  align-items: flex-start;
-}
-
+.step.active .dot { background: #fff; color: #000; }
+.step-line { flex: 1; height: 1px; background: #222; }
+/* ================= 5. LAYOUT ================= */
+#layout { max-width: 1200px; margin: 0 auto; padding: 16px 32px 60px; display: flex; gap: 28px; align-items: flex-start; }
 #steps { flex: 1; min-width: 0; }
-
-#steps h2 {
-  font-size: 26px;
-  font-weight: 900;
-  margin: 0 0 6px;
-  color: #fff;
-}
-
-#steps > p {
-  color: #aaa;
-  margin: 0 0 20px;
-}
-
-/* ================= 6. HAIRCUT CARDS - with pictures ================= */
-#haircut-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.haircut-card {
-  background: #161616;
-  border: 1px solid #2a2a2a;
-  border-radius: 20px;
-  padding: 0; /* picture goes edge-to-edge */
-  overflow: hidden;
-  cursor: pointer;
-  transition: 0.15s;
-  color: #fff;
-}
-
-.haircut-card:hover {
-  transform: translateY(-2px);
-  border-color: #444;
-}
-
-.haircut-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  display: block;
-  background: #222;
-}
-
-.haircut-card h3 {
-  font-size: 18px;
-  margin: 0;
-  padding: 16px 20px 0;
-}
-
-.haircut-card p {
-  font-size: 14px;
-  color: #aaa;
-  margin: 4px 0;
-  padding: 0 20px;
-}
-
-.haircut-card .price {
-  font-size: 16px;
-  font-weight: 900;
-  color: #fff;
-  margin-top: 12px;
-  padding-bottom: 20px;
-}
-
-.haircut-card.selected {
-  border: 2px solid #fff;
-  background: #1c1c1c;
-}
-
-/* ================= 7. DATE CARDS - Sunday disabled ================= */
-#date-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.date-card {
-  background: #161616;
-  border: 1px solid #2a2a2a;
-  border-radius: 16px;
-  padding: 16px;
-  cursor: pointer;
-  color: #fff;
-}
-
+#steps h2 { font-size: 26px; font-weight: 900; margin: 0 0 6px; color: #fff; }
+#steps > p { color: #aaa; margin: 0 0 20px; }
+/* ================= 6. HAIRCUT CARDS ================= */
+#haircut-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.haircut-card { background: #161616; border: 1px solid #2a2a2a; border-radius: 20px; padding: 0; overflow: hidden; cursor: pointer; transition: 0.15s; color: #fff; }
+.haircut-card:hover { transform: translateY(-2px); border-color: #444; }
+.haircut-card img { width: 100%; height: 180px; object-fit: cover; display: block; background: #222; }
+.haircut-card h3 { font-size: 18px; margin: 0; padding: 16px 20px 0; }
+.haircut-card p { font-size: 14px; color: #aaa; margin: 4px 0; padding: 0 20px; }
+.haircut-card .price { font-size: 16px; font-weight: 900; color: #fff; margin-top: 12px; padding-bottom: 20px; }
+.haircut-card.selected { border: 2px solid #fff; background: #1c1c1c; }
+/* ================= 7. DATE CARDS ================= */
+#date-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.date-card { background: #161616; border: 1px solid #2a2a2a; border-radius: 16px; padding: 16px; cursor: pointer; color: #fff; }
 .date-card.selected { border: 2px solid #fff; }
-
-.date-card.disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-
-/* ================= 8. TIME CARDS - taken = blocked by duration ================= */
-#time-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 14px 0;
-}
-
-.time-card {
-  padding: 14px;
-  text-align: center;
-  border-radius: 12px;
-  background: #161616;
-  border: 1px solid #2a2a2a;
-  color: #fff;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.time-card.taken {
-  background: #111;
-  color: #555;
-  cursor: not-allowed;
-  text-decoration: line-through;
-  border-color: #1a1a1a;
-}
-
-.time-card.selected {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-/* ================= 9. SUMMARY - sticky on right ================= */
-#booking-summary {
-  width: 300px;
-  flex-shrink: 0;
-  background: #161616;
-  border: 1px solid #2a2a2a;
-  border-radius: 20px;
-  padding: 22px;
-  position: sticky;
-  top: 20px;
-  color: #fff;
-}
-
-#booking-summary h3 {
-  font-size: 18px;
-  margin: 0 0 16px;
-}
-
+.date-card.disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+/* ================= 8. TIME CARDS ================= */
+#time-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.time-card { padding: 14px; text-align: center; border-radius: 12px; background: #161616; border: 1px solid #2a2a2a; color: #fff; cursor: pointer; font-weight: 700; }
+.time-card.taken { background: #111; color: #555; cursor: not-allowed; text-decoration: line-through; border-color: #1a1a1a; }
+.time-card.selected { background: #fff; color: #000; border-color: #fff; }
+/* ================= 9. SUMMARY ================= */
+#booking-summary { width: 300px; flex-shrink: 0; background: #161616; border: 1px solid #2a2a2a; border-radius: 20px; padding: 22px; position: sticky; top: 20px; color: #fff; }
+#booking-summary h3 { font-size: 18px; margin: 0 0 16px; }
 #booking-summary ul { color: #aaa; }
-
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid #2a2a2a;
-  font-size: 14px;
-}
-
+.summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #2a2a2a; font-size: 14px; }
 .summary-row span:first-child { color: #aaa; }
 .summary-row span:last-child { font-weight: 700; text-align: right; }
-
-.summary-row.total {
-  border: none;
-  font-size: 16px;
-  font-weight: 900;
-  padding-top: 14px;
-}
-
-.sub {
-  font-size: 13px;
-  color: #888;
-  margin-top: 16px;
-}
-
-/* ================= 10. FORMS - Step 4: name, phone, reminder ================= */
-.navrow {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  margin: 16px 0 6px;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #333;
-  border-radius: 12px;
-  font-size: 15px;
-  font-family: inherit;
-  background: #161616;
-  color: #fff;
-}
-
+.summary-row.total { border: none; font-size: 16px; font-weight: 900; padding-top: 14px; }
+.sub { font-size: 13px; color: #888; margin-top: 16px; }
+/* ================= 10. FORMS ================= */
+.navrow { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+label { display: block; font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
+input, select { width: 100%; padding: 14px 16px; border: 1px solid #333; border-radius: 12px; font-size: 15px; font-family: inherit; background: #161616; color: #fff; }
 input::placeholder { color: #666; }
 input:focus, select:focus { outline: none; border-color: #fff; }
-
 /* ================= 11. BUTTONS ================= */
-button {
-  padding: 12px 18px;
-  border-radius: 999px;
-  border: 1px solid #333;
-  background: #161616;
-  color: #fff;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-button.primary {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-/* ================= 12. BARBER VIEW - queue + modal ================= */
-.queue-card {
-  background: #161616;
-  border: 1px solid #2a2a2a;
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 14px;
-}
-
+button { padding: 12px 18px; border-radius: 999px; border: 1px solid #333; background: #161616; color: #fff; cursor: pointer; font-weight: 700; }
+button.primary { background: #fff; color: #000; border-color: #fff; }
+/* ================= 12. BARBER VIEW ================= */
+.queue-card { background: #161616; border: 1px solid #2a2a2a; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
 .queue-card p { color: #aaa; margin: 4px 0; }
-
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 50;
-  padding: 16px;
-}
-
-.modal-card {
-  background: #161616;
-  border: 1px solid #333;
-  border-radius: 20px;
-  padding: 24px;
-  max-width: 480px;
-  width: 100%;
-}
-
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-card { background: #161616; border: 1px solid #333; border-radius: 20px; padding: 24px; max-width: 480px; width: 100%; }
+/* FIX: hide summary + stepper on barber view */
+body.barber-mode #booking-summary { display: none; }
+body.barber-mode #main-stepper { display: none; }
+body.barber-mode #layout { max-width: 900px; }
 /* ================= 13. RESPONSIVE ================= */
-@media (max-width: 900px) {
-  #haircut-list { grid-template-columns: 1fr 1fr; }
-  header h1 { font-size: 36px; }
-}
+@media (max-width: 900px) { #haircut-list { grid-template-columns: 1fr 1fr; } header h1 { font-size: 36px; } }
+@media (max-width: 600px) { #layout { flex-direction: column; padding: 16px; } #booking-summary { width: 100%; position: static; } #haircut-list { grid-template-columns: 1fr; } .topbar { padding: 14px 16px; } }
 
-@media (max-width: 600px) {
-  #layout { flex-direction: column; padding: 16px; }
-  #booking-summary { width: 100%; position: static; }
-  #haircut-list { grid-template-columns: 1fr; }
-  .topbar { padding: 14px 16px; }
-}
+/* Success modal - replaces ugly alert() */
+.success-card { background:#1c1c1c; border:1px solid #333; border-radius:20px; padding:28px; max-width:480px; width:100%; text-align:center; }
+.success-card .tick { font-size:40px; }
+.success-card h3 { font-size:24px; margin:8px 0; }
+.success-card p { color:#aaa; font-size:14px; }
+.success-detail { background:#161616; border:1px solid #2a2a2a; border-radius:14px; padding:14px; text-align:left; margin:16px 0; font-size:14px; }
+.success-detail div { display:flex; justify-content:space-between; padding:4px 0; }
+.success-detail span:first-child { color:#aaa; }
+#edit-booking-btn { display:none; margin-top:14px; width:100%; }
+#edit-booking-btn:disabled { opacity:.4; cursor:not-allowed; }
+.edit-banner { background:#2a2a00; border:1px solid #555; color:#ffe88a; padding:10px 14px; border-radius:12px; font-size:13px; margin-bottom:16px; display:none; }
